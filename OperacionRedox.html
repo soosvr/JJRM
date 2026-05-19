@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REDOX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins', sans-serif;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.92), rgba(0,0,0,0.95)),
+    url('https://images.unsplash.com/photo-1546026423-cc4642628d2b?q=80&w=1974&auto=format&fit=crop');
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+
+    color:white;
+    min-height:100vh;
+    padding:30px;
+}
+
+.container{
+    max-width:1500px;
+    margin:auto;
+}
+
+header{
+    margin-bottom:40px;
+}
+
+header h1{
+
+    font-family:'Cinzel', serif;
+    font-size:4.5rem;
+    color:#5ef0d2;
+}
+
+header p{
+    margin-top:10px;
+    color:#9fd8cf;
+    font-size:1.1rem;
+}
+
+.principal{
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+    margin-bottom:30px;
+}
+
+.card{
+
+    overflow-x: auto;
+
+    background:rgba(10,25,25,0.82);
+    border:1px solid rgba(94,240,210,0.15);
+
+    border-radius:22px;
+    padding:30px;
+
+    backdrop-filter:blur(10px);
+
+    box-shadow:
+    0 0 20px rgba(94,240,210,0.08),
+    0 0 40px rgba(94,240,210,0.03);
+}
+
+.card h2{
+
+    font-family:'Cinzel', serif;
+    color:#5ef0d2;
+    margin-bottom:20px;
+    font-size:2rem;
+}
+
+input,
+select,
+textarea{
+
+    width:100%;
+    padding:16px;
+
+    background:rgba(0,0,0,0.35);
+
+    border:1px solid rgba(94,240,210,0.15);
+
+    border-radius:14px;
+
+    color:white;
+    outline:none;
+    font-size:1rem;
+
+    margin-top:10px;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+
+    border-color:#5ef0d2;
+
+    box-shadow:0 0 15px rgba(94,240,210,0.25);
+}
+
+button{
+
+    width:100%;
+    padding:15px;
+
+    margin-top:20px;
+
+    border:none;
+    border-radius:14px;
+
+    background:linear-gradient(135deg,#49dbc0,#205f58);
+
+    color:white;
+    font-size:1rem;
+    font-weight:600;
+
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:0 0 20px rgba(94,240,210,0.25);
+}
+
+.resultado{
+
+    margin-top:20px;
+
+    background:rgba(0,0,0,0.3);
+
+    border-radius:14px;
+
+    padding:20px;
+
+    line-height:1.8;
+
+    border:1px solid rgba(94,240,210,0.1);
+}
+
+.resultado strong{
+    color:#5ef0d2;
+}
+
+.tabla{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(90px, 1fr));
+
+    gap:10px;
+    margin-top:25px;
+}
+
+.elemento{
+
+    background:rgba(0,0,0,0.35);
+
+    border:1px solid rgba(94,240,210,0.12);
+
+    border-radius:12px;
+
+    padding:12px;
+
+    text-align:center;
+
+    transition:0.3s;
+
+    min-height: 120px;
+}
+
+.elemento:hover{
+
+    transform:scale(1.05);
+
+    background:rgba(94,240,210,0.15);
+}
+
+.numero{
+    font-size:0.7rem;
+    color:#8bd2c6;
+}
+
+.simbolo{
+
+    font-size:1.2rem;
+    font-weight:bold;
+
+    color:#5ef0d2;
+}
+
+.nombre{
+    font-size:0.7rem;
+    margin-top:4px;
+}
+
+textarea{
+    height:140px;
+    resize:none;
+}
+
+.secundario{
+    margin-top:30px;
+}
+
+@media(max-width:1200px){
+
+    .tabla{
+        grid-template-columns:repeat(10,1fr);
+    }
+
+    .principal{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:700px){
+
+    .tabla{
+        grid-template-columns:repeat(4,1fr);
+    }
+
+    header h1{
+        font-size:3rem;
+    }
+
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+    <h1>REDOX</h1>
+    <p>
+        Tabla periódica interactiva y calculadora de reacciones REDOX • JJRM
+    </p>
+</header>
+<div class="principal">
+    <div class="card">
+        <h2>Buscar Elemento</h2>
+        <input
+        type="text"
+        id="busqueda"
+        placeholder="Escribe un elemento o símbolo..."
+        onkeyup="buscarElemento()">
+        <select id="elemento">
+
+<option value="1">Hidrógeno (H)</option>
+<option value="0">Helio (He)</option>
+<option value="1">Litio (Li)</option>
+<option value="2">Berilio (Be)</option>
+<option value="3">Boro (B)</option>
+<option value="4">Carbono (C)</option>
+<option value="-3">Nitrógeno (N)</option>
+<option value="-2">Oxígeno (O)</option>
+<option value="-1">Flúor (F)</option>
+<option value="0">Neón (Ne)</option>
+<option value="1">Sodio (Na)</option>
+<option value="2">Magnesio (Mg)</option>
+<option value="3">Aluminio (Al)</option>
+<option value="4">Silicio (Si)</option>
+<option value="-3">Fósforo (P)</option>
+<option value="-2">Azufre (S)</option>
+<option value="-1">Cloro (Cl)</option>
+<option value="0">Argón (Ar)</option>
+<option value="1">Potasio (K)</option>
+<option value="2">Calcio (Ca)</option>
+<option value="3">Escandio (Sc)</option>
+<option value="4">Titanio (Ti)</option>
+<option value="5">Vanadio (V)</option>
+<option value="2">Cromo (Cr)</option>
+<option value="2">Manganeso (Mn)</option>
+<option value="2">Hierro (Fe)</option>
+<option value="2">Cobalto (Co)</option>
+<option value="2">Níquel (Ni)</option>
+<option value="1">Cobre (Cu)</option>
+<option value="2">Zinc (Zn)</option>
+<option value="3">Galio (Ga)</option>
+<option value="4">Germanio (Ge)</option>
+<option value="-3">Arsénico (As)</option>
+<option value="-2">Selenio (Se)</option>
+<option value="-1">Bromo (Br)</option>
+<option value="0">Kriptón (Kr)</option>
+<option value="1">Rubidio (Rb)</option>
+<option value="2">Estroncio (Sr)</option>
+<option value="3">Itrio (Y)</option>
+<option value="4">Circonio (Zr)</option>
+<option value="5">Niobio (Nb)</option>
+<option value="6">Molibdeno (Mo)</option>
+<option value="7">Tecnecio (Tc)</option>
+<option value="4">Rutenio (Ru)</option>
+<option value="3">Rodio (Rh)</option>
+<option value="2">Paladio (Pd)</option>
+<option value="1">Plata (Ag)</option>
+<option value="2">Cadmio (Cd)</option>
+<option value="3">Indio (In)</option>
+<option value="4">Estaño (Sn)</option>
+<option value="-3">Antimonio (Sb)</option>
+<option value="-2">Telurio (Te)</option>
+<option value="-1">Yodo (I)</option>
+<option value="0">Xenón (Xe)</option>
+<option value="1">Cesio (Cs)</option>
+<option value="2">Bario (Ba)</option>
+<option value="3">Lantano (La)</option>
+<option value="4">Cerio (Ce)</option>
+<option value="3">Praseodimio (Pr)</option>
+<option value="3">Neodimio (Nd)</option>
+<option value="3">Prometio (Pm)</option>
+<option value="3">Samario (Sm)</option>
+<option value="3">Europio (Eu)</option>
+<option value="3">Gadolinio (Gd)</option>
+<option value="3">Terbio (Tb)</option>
+<option value="3">Disprosio (Dy)</option>
+<option value="3">Holmio (Ho)</option>
+<option value="3">Erbio (Er)</option>
+<option value="3">Tulio (Tm)</option>
+<option value="3">Iterbio (Yb)</option>
+<option value="3">Lutecio (Lu)</option>
+<option value="4">Hafnio (Hf)</option>
+<option value="5">Tantalio (Ta)</option>
+<option value="6">Wolframio (W)</option>
+<option value="7">Renio (Re)</option>
+<option value="4">Osmio (Os)</option>
+<option value="4">Iridio (Ir)</option>
+<option value="2">Platino (Pt)</option>
+<option value="3">Oro (Au)</option>
+<option value="2">Mercurio (Hg)</option>
+<option value="3">Talio (Tl)</option>
+<option value="2">Plomo (Pb)</option>
+<option value="3">Bismuto (Bi)</option>
+<option value="2">Polonio (Po)</option>
+<option value="-1">Astato (At)</option>
+<option value="0">Radón (Rn)</option>
+<option value="1">Francio (Fr)</option>
+<option value="2">Radio (Ra)</option>
+<option value="3">Actinio (Ac)</option>
+<option value="4">Torio (Th)</option>
+<option value="5">Protactinio (Pa)</option>
+<option value="6">Uranio (U)</option>
+<option value="3">Neptunio (Np)</option>
+<option value="3">Plutonio (Pu)</option>
+<option value="3">Americio (Am)</option>
+<option value="3">Curio (Cm)</option>
+<option value="3">Berkelio (Bk)</option>
+<option value="3">Californio (Cf)</option>
+<option value="3">Einstenio (Es)</option>
+<option value="3">Fermio (Fm)</option>
+<option value="3">Mendelevio (Md)</option>
+<option value="3">Nobelio (No)</option>
+<option value="3">Lawrencio (Lr)</option>
+<option value="4">Rutherfordio (Rf)</option>
+<option value="5">Dubnio (Db)</option>
+<option value="6">Seaborgio (Sg)</option>
+<option value="7">Bohrio (Bh)</option>
+<option value="8">Hassio (Hs)</option>
+<option value="1">Roentgenio (Rg)</option>
+<option value="2">Copernicio (Cn)</option>
+<option value="3">Nihonio (Nh)</option>
+<option value="4">Flerovio (Fl)</option>
+<option value="3">Moscovio (Mc)</option>
+<option value="2">Livermorio (Lv)</option>
+<option value="-1">Teneso (Ts)</option>
+<option value="0">Oganesón (Og)</option>
+
+        </select>
+
+        <button onclick="mostrarNOX()">
+            Mostrar Número de Oxidación
+        </button>
+        <div class="resultado" id="resultadoNOX">
+            Aquí aparecerá la información del elemento.
+        </div>
+    </div>
+    <div class="card">
+        <h2>Guía REDOX</h2>
+        <div class="resultado">
+            <strong>Oxidación:</strong><br>
+            Pérdida de electrones.<br><br>
+
+            <strong>Reducción:</strong><br>
+            Ganancia de electrones.<br><br>
+
+            <strong>Agente Oxidante:</strong><br>
+            Sustancia que se reduce.<br><br>
+
+            <strong>Agente Reductor:</strong><br>
+            Sustancia que se oxida.
+        </div>
+    </div>
+</div>
+<div class="card secundario">
+    <h2>Analizador de Reacciones</h2>
+    <textarea
+    id="reaccion"
+    placeholder="Ejemplo: Fe + CuSO4 → FeSO4 + Cu"></textarea>
+    <button onclick="analizarReaccion()">
+        Analizar Reacción
+    </button>
+    <div class="resultado" id="resultado">
+        Aquí aparecerá el análisis REDOX.
+    </div>
+</div>
+<div class="card secundario">
+    <h2>Tabla Periódica</h2>
+    <div class="tabla" id="tablaPeriodica"></div>
+</div>
+</div>
+<script>
+
+const elementos = [
+
+["1","H","Hidrógeno"],
+["2","He","Helio"],
+["3","Li","Litio"],
+["4","Be","Berilio"],
+["5","B","Boro"],
+["6","C","Carbono"],
+["7","N","Nitrógeno"],
+["8","O","Oxígeno"],
+["9","F","Flúor"],
+["10","Ne","Neón"],
+["11","Na","Sodio"],
+["12","Mg","Magnesio"],
+["13","Al","Aluminio"], 
+["14","Si","Silicio"],
+["15","P","Fósforo"],
+["16","S","Azufre"],
+["17","Cl","Cloro"],
+["18","Ar","Argón"],
+["19","K","Potasio"],
+["20","Ca","Calcio"],
+["21","Sc","Escandio"],
+["22","Ti","Titanio"],
+["23","V","Vanadio"],
+["24","Cr","Cromo"],
+["25","Mn","Manganeso"],
+["26","Fe","Hierro"],
+["27","Co","Cobalto"],
+["28","Ni","Níquel"],
+["29","Cu","Cobre"],
+["30","Zn","Zinc"],
+["31","Ga","Galio"],
+["32","Ge","Germanio"],
+["33","As","Arsénico"],
+["34","Se","Selenio"],
+["35","Br","Bromo"],
+["36","Kr","Kriptón"],
+["37","Rb","Rubidio"],
+["38","Sr","Estroncio"],
+["39","Y","Itrio"],
+["40","Zr","Circonio"],
+["41","Nb","Niobio"],
+["42","Mo","Molibdeno"],
+["43","Tc","Tecnecio"],
+["44","Ru","Rutenio"],
+["45","Rh","Rodio"],
+["46","Pd","Paladio"],
+["47","Ag","Plata"],
+["48","Cd","Cadmio"],
+["49","In","Indio"],
+["50","Sn","Estaño"],
+["51","Sb","Antimonio"],
+["52","Te","Telurio"],
+["53","I","Yodo"],
+["54","Xe","Xenón"],
+["55","Cs","Cesio"],
+["56","Ba","Bario"],
+["57","La","Lantano"],
+["58","Ce","Cerio"],
+["59","Pr","Praseodimio"],
+["60","Nd","Neodimio"],
+["61","Pm","Prometio"],
+["62","Sm","Samario"],
+["63","Eu","Europio"],
+["64","Gd","Gadolinio"],
+["65","Tb","Terbio"],
+["66","Dy","Disprosio"],
+["67","Ho","Holmio"],
+["68","Er","Erbio"],
+["69","Tm","Tulio"],
+["70","Yb","Iterbio"],
+["71","Lu","Lutecio"],
+["72","Hf","Hafnio"],
+["73","Ta","Tantalio"],
+["74","W","Wolframio"],
+["75","Re","Renio"],
+["76","Os","Osmio"],
+["77","Ir","Iridio"],
+["78","Pt","Platino"],
+["79","Au","Oro"],
+["80","Hg","Mercurio"],
+["81","Tl","Talio"],
+["82","Pb","Plomo"],
+["83","Bi","Bismuto"],
+["84","Po","Polonio"],
+["85","At","Astato"],
+["86","Rn","Radón"],
+["87","Fr","Francio"],
+["88","Ra","Radio"],
+["89","Ac","Actinio"],
+["90","Th","Torio"],
+["91","Pa","Protactinio"],
+["92","U","Uranio"],
+["93","Np","Neptunio"],
+["94","Pu","Plutonio"],
+["95","Am","Americio"],
+["96","Cm","Curio"],
+["97","Bk","Berkelio"],
+["98","Cf","Californio"],
+["99","Es","Einstenio"],
+["100","Fm","Fermio"],
+["101","Md","Mendelevio"],
+["102","No","Nobelio"],
+["103","Lr","Lawrencio"],
+["104","Rf","Rutherfordio"],
+["105","Db","Dubnio"],
+["106","Sg","Seaborgio"],
+["107","Bh","Bohrio"],
+["108","Hs","Hassio"],
+["109","Mt","Meitnerio"],
+["110","Ds","Darmstadtio"],
+["111","Rg","Roentgenio"],
+["112","Cn","Copernicio"],
+["113","Nh","Nihonio"],
+["114","Fl","Flerovio"],
+["115","Mc","Moscovio"],
+["116","Lv","Livermorio"],
+["117","Ts","Teneso"],
+["118","Og","Oganesón"]
+
+];
+
+const tabla = document.getElementById("tablaPeriodica");
+
+elementos.forEach(elemento => {
+
+tabla.innerHTML += `
+
+<div class="elemento">
+
+<div class="numero">${elemento[0]}</div>
+
+<div class="simbolo">${elemento[1]}</div>
+
+<div class="nombre">${elemento[2]}</div>
+
+</div>
+
+`;
+
+});
+
+function mostrarNOX(){
+
+    let elemento =
+    document.getElementById("elemento");
+    let valor = elemento.value;
+    let nombre =
+    elemento.options[elemento.selectedIndex].text;
+    document.getElementById("resultadoNOX").innerHTML = `
+    <strong>${nombre}</strong><br><br>
+    Número de oxidación común:
+    <strong>${valor}</strong>
+    `;
+}
+
+function analizarReaccion(){
+
+    let reaccion =
+    document.getElementById("reaccion").value;
+
+    if(reaccion.trim() === ""){
+
+        document.getElementById("resultado").innerHTML =
+        "Ingresa una reacción química.";
+
+        return;
+    }
+
+    document.getElementById("resultado").innerHTML = `
+
+    <strong>Reacción:</strong><br>
+    ${reaccion}
+    <br><br>
+
+    <strong>Análisis:</strong><br>
+
+    - Existe transferencia de electrones.<br>
+    - Puede haber oxidación y reducción.<br>
+    - Revisa los números de oxidación.
+
+    `;
+}
+
+function buscarElemento(){
+
+    let input =
+    document.getElementById("busqueda").value.toLowerCase();
+
+    let select =
+    document.getElementById("elemento");
+
+    for(let i = 0; i < select.options.length; i++){
+        let texto =
+        select.options[i].text.toLowerCase();
+        if(texto.includes(input)){
+            select.selectedIndex = i;
+            break;
+        }
+    }
+}
+</script>
+</body>
+</html>
